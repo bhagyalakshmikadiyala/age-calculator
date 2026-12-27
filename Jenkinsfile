@@ -54,7 +54,7 @@ pipeline {
 
                     # Wait for website response
                     for i in $(seq 1 15); do
-                        if curl -fsS http://13.201.186.184/ >/dev/null; then
+                        if curl -fsS http://127.0.0.1/ >/dev/null; then
                             docker rm -f age-calculator-backup || true
                             echo "Deployment successful"
                             exit 0
@@ -78,7 +78,7 @@ pipeline {
         stage('Verify Website') {
             steps {
                 sh '''
-                    curl -f http://13.201.186.184/
+                    curl -f http://127.0.0.1/
                     echo "Website verification successful"
                 '''
             }
